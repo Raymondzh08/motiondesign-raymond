@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raymond Zhang — Motion Portfolio</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #080808;
+      color: #f0ede8;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      border-bottom: 1px solid #111;
+      position: sticky;
+      top: 0;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #f0ede8;
+    }
+    .nav-email {
+      font-size: 12px;
+      color: #555;
+      letter-spacing: .06em;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-email:hover { color: #ff4d1c; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 96px 48px 80px;
+      border-bottom: 1px solid #111;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -140px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,77,28,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #ff4d1c;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+    .hero-title {
+      font-size: clamp(40px, 6.5vw, 80px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -.035em;
+      color: #f0ede8;
+      max-width: 720px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: #ff4d1c;
+    }
+    .hero-sub {
+      margin-top: 24px;
+      font-size: 15px;
+      color: #5a5a5a;
+      max-width: 440px;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 40px;
+      padding: 15px 30px;
+      background: #ff4d1c;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .hero-cta:hover { background: #e03c10; transform: translateY(-2px); }
+    .hero-cta svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── WORK ── */
+    .work { padding: 80px 48px; }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      margin-bottom: 56px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #141414;
+    }
+
+    .project { margin-bottom: 88px; }
+    .project:last-child { margin-bottom: 0; }
+
+    .project-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .project-index {
+      font-size: 11px;
+      color: #2e2e2e;
+      font-weight: 600;
+      letter-spacing: .14em;
+      flex-shrink: 0;
+    }
+    .project-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      color: #f0ede8;
+    }
+    .project-type {
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #ff4d1c;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #0c0c0c;
+      overflow: hidden;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .project-desc {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #4a4a4a;
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 1px solid #1a1a1a;
+      color: #383838;
+      font-weight: 500;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid #111;
+      margin: 0 48px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 56px 48px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .footer-cta-label {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      margin-bottom: 10px;
+    }
+    .footer-email {
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      color: #f0ede8;
+      text-decoration: none;
+      transition: color .2s;
+      display: block;
+    }
+    .footer-email:hover { color: #ff4d1c; }
+    .footer-right {
+      text-align: right;
+    }
+    .footer-note {
+      font-size: 11px;
+      color: #282828;
+      line-height: 1.7;
+    }
+    .footer-copy {
+      font-size: 10px;
+      color: #1e1e1e;
+      margin-top: 8px;
+      letter-spacing: .06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .topbar { padding: 18px 24px; }
+      .hero { padding: 60px 24px 52px; }
+      .work { padding: 56px 24px; }
+      .divider { margin: 0 24px; }
+      .footer { padding: 40px 24px; }
+      .project-type { display: none; }
+    }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <span class="logo">Motion Portfolio</span>
+    <a class="nav-email" href="mailto:Raymond.Zhang0808@gmail.com">Raymond.Zhang0808@gmail.com</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Motion Design &nbsp;·&nbsp; Brand Video &nbsp;·&nbsp; Product Ads</div>
+    <h1 class="hero-title">Product motion<br>that <em>sells.</em></h1>
+    <p class="hero-sub">High-converting video ads and product explainers for consumer brands — built for scroll-stopping results.</p>
+    <a class="hero-cta" href="mailto:Raymond.Zhang0808@gmail.com">
+      Get in touch
+      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- WORK -->
+  <main class="work">
+    <div class="section-label">Selected work</div>
+
+    <!-- 01 SLAKE -->
+    <article class="project">
+      <div class="project-meta">
+        <span class="project-index">01</span>
+        <span class="project-title">SLAKE Iced Tea</span>
+        <span class="project-type">Product Ad</span>
+      </div>
+      <div class="video-wrap">
+        <iframe
+          src="https://drive.google.com/file/d/1JlUvcllFL8P5M6n-ViE7UxipNI1uB6iF/preview"
+          allow="autoplay"
+          allowfullscreen
+          title="SLAKE Iced Tea — Motion Ad">
+        </iframe>
+      </div>
+      <p class="project-desc">A kinetic brand film for SLAKE — a premium iced tea brand. Fast-cut motion design built to stop the scroll and communicate the energy of the product in under 30 seconds.</p>
+      <div class="tags">
+        <span class="tag">Motion Design</span>
+        <span class="tag">Brand Film</span>
+        <span class="tag">Beverage</span>
+      </div>
+    </article>
+
+    <!-- 02 SLICE OF HISTORY -->
+    <article class="project">
+      <div class="project-meta">
+        <span class="project-index">02</span>
+        <span class="project-title">Slice of History</span>
+        <span class="project-type">Product Ad</span>
+      </div>
+      <div class="video-wrap">
+        <iframe
+          src="https://drive.google.com/file/d/1E82A82VppvxqNDSg2qusfMmbO-Bveb6Q/preview"
+          allow="autoplay"
+          allowfullscreen
+          title="Slice of History — Product Ad">
+        </iframe>
+      </div>
+      <p class="project-desc">A cinematic product video blending editorial storytelling with motion graphics — designed to position the brand as premium and culturally resonant.</p>
+      <div class="tags">
+        <span class="tag">Cinematic</span>
+        <span class="tag">Storytelling</span>
+        <span class="tag">Editorial</span>
+      </div>
+    </article>
+
+    <!-- 03 SOUNDCORE -->
+    <article class="project">
+      <div class="project-meta">
+        <span class="project-index">03</span>
+        <span class="project-title">SoundCore Headphones</span>
+        <span class="project-type">Product Explainer</span>
+      </div>
+      <div class="video-wrap">
+        <iframe
+          src="https://drive.google.com/file/d/1Y0nsJSERGn9xv6UiIcDlVxlXwTZTlmeW/preview"
+          allow="autoplay"
+          allowfullscreen
+          title="SoundCore Headphones — Product Explainer">
+        </iframe>
+      </div>
+      <p class="project-desc">A high-motion product ad for SoundCore headphones — combining 3D-style product reveals with kinetic typography to communicate premium audio quality and brand ambition.</p>
+      <div class="tags">
+        <span class="tag">Product Reveal</span>
+        <span class="tag">Tech</span>
+        <span class="tag">Motion Graphics</span>
+      </div>
+    </article>
+  </main>
+
+  <hr class="divider" />
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div class="footer-cta-label">Let's work together</div>
+      <a class="footer-email" href="mailto:Raymond.Zhang0808@gmail.com">Raymond.Zhang0808@gmail.com</a>
+    </div>
+    <div class="footer-right">
+      <p class="footer-note">Available for brand video<br>& product ad projects</p>
+      <p class="footer-copy">© 2026 Raymond Zhang</p>
+    </div>
+  </footer>
+
+</body>
+</html>
